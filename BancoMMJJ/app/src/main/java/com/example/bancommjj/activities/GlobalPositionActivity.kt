@@ -1,6 +1,6 @@
-
 package com.example.bancommjj.activities
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -9,9 +9,9 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.bancommjj.adapters.AccountsListener
 import com.example.bancommjj.databinding.ActivityGlobalPositionBinding
 import com.example.bancommjj.fragments.AccountsFragment
+import com.example.bancommjj.fragments.AccountsMovementsFragment
 import com.example.bancommjj.pojo.Cliente
 import com.example.bancommjj.pojo.Cuenta
-import android.content.Intent
 
 class GlobalPositionActivity : AppCompatActivity(), AccountsListener {
 
@@ -35,23 +35,54 @@ class GlobalPositionActivity : AppCompatActivity(), AccountsListener {
             insets
         }
 
-        // Recuperamos el cliente que nos llega desde la otra Activity
+        // Recuperamos el cliente
         val cliente = intent.getSerializableExtra("Cliente") as Cliente
 
-        // Cargamos el Fragment solamente la primera vez
+        // Cargamos el Fragment de las cuentas
         if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(
-                    binding.fragmentContainer.id,
-                    AccountsFragment.newInstance(cliente)
-                )
-                .commit()
+
+            val accountsContainer = binding.fragmentAccounts
+            val fragmentContainer = binding.fragmentContainer
+
+            if (accountsContainer != null) {
+                // Estamos en tablet
+                supportFragmentManager.beginTransaction()
+                    .replace(
+                        accountsContainer.id,
+                        AccountsFragment.newInstance(cliente)
+                    )
+                    .commit()
+
+            } else if (fragmentContainer != null) {
+                // Estamos en móvil
+                supportFragmentManager.beginTransaction()
+                    .replace(
+                        fragmentContainer.id,
+                        AccountsFragment.newInstance(cliente)
+                    )
+                    .commit()
+            }
         }
     }
 
     override fun onAccountSelected(cuenta: Cuenta) {
-        val intent = Intent(this, GlobalPositionDetailsActivity::class.java)
-        intent.putExtra("Cuenta", cuenta)
-        startActivity(intent)
+
+        val movementsContainer = binding.fragmentMovements
+
+        if (movementsContainer != null) {
+            // En tablet mostramos los movimientos en el panel derecho
+            supportFragmentManager.beginTransaction()
+                .replace(
+                    movementsContainer.id,
+                    AccountsMovementsFragment.newInstance(cuenta)
+                )
+                .commit()
+
+        } else {
+            // En móvil abrimos la segunda Activity
+            val intent = Intent(this, GlobalPositionDetailsActivity::class.java)
+            intent.putExtra("Cuenta", cuenta)
+            startActivity(intent)
+        }
     }
 }
