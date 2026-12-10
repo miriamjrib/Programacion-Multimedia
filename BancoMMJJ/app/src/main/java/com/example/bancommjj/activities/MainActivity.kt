@@ -10,6 +10,7 @@ import com.example.bancommjj.databinding.ActivityMainBinding
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.GravityCompat
 import com.example.bancommjj.R
 import com.example.bancommjj.pojo.Cliente
 import com.example.bancommjj.bd.MiBancoOperacional
@@ -23,6 +24,26 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setSupportActionBar(binding.toolbarMain)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setHomeAsUpIndicator(android.R.drawable.ic_menu_sort_by_size)
+        supportActionBar?.title = getString(R.string.app_name)
+        binding.toolbarMain.setNavigationOnClickListener {
+            binding.drawerLayout.openDrawer(GravityCompat.START)
+        }
+
+        binding.navigationView.setNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.menu_inicio -> Unit
+                R.id.menu_posicion_global -> abrir(GlobalPositionActivity::class.java)
+                R.id.menu_movimientos -> abrir(MovementsActivity::class.java)
+                R.id.menu_transferencias -> abrir(TransferActivity::class.java)
+                R.id.menu_configuracion -> Unit
+            }
+            binding.drawerLayout.closeDrawer(GravityCompat.START)
+            true
+        }
+
         cliente = intent.getSerializableExtra("Cliente") as Cliente
         binding.tvBienvenida.text = getString(R.string.bienvenido_cliente, cliente.getNombre())
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

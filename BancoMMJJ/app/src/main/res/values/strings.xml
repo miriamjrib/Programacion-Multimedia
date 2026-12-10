@@ -14,6 +14,11 @@
     <string name="promociones">PROMOCIONES</string>
     <string name="cajeros">CAJEROS</string>
     <string name="salirMain">SALIR</string>
+    <string name="inicio">Inicio</string>
+    <string name="posicion_global_menu">Posición global</string>
+    <string name="movimientos_menu">Movimientos</string>
+    <string name="transferencias_menu">Transferencias</string>
+    <string name="configuracion">Configuración</string>
     <string name="bienvenido_banco_mmjj">¡Bienvenido/a al banco MMJJ!</string>
     <string name="acceder">ACCEDER</string>
     <string name="login_incorrecto">Usuario o contraseña incorrectos</string>

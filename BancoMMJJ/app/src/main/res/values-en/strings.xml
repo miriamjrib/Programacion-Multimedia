@@ -14,6 +14,11 @@
     <string name="promociones">PROMOTIONS</string>
     <string name="cajeros">ATMS</string>
     <string name="salirMain">EXIT</string>
+    <string name="inicio">Home</string>
+    <string name="posicion_global_menu">Global position</string>
+    <string name="movimientos_menu">Transactions</string>
+    <string name="transferencias_menu">Transfers</string>
+    <string name="configuracion">Settings</string>
     <string name="bienvenido_banco_mmjj">Welcome to MMJJ Bank!</string>
     <string name="acceder">ACCESS</string>
     <string name="login_incorrecto">Wrong username or password</string>
